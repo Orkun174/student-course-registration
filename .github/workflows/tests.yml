@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo_mysql
+          ini-values: display_errors=On, error_reporting=E_ALL
+
+      - name: Lint PHP and JavaScript
+        run: |
+          for f in *.php; do php -l "$f"; done
+          node --check js/script.js
+
+      - name: Start MySQL and import university_db.sql
+        run: |
+          sudo systemctl start mysql.service
+          mysql -uroot -proot < university_db.sql
+
+      - name: Use the CI database password
+        run: sed -i 's/$password = "";/$password = "root";/; s/"localhost"/"127.0.0.1"/' db.php
+
+      - name: Start PHP server
+        run: php -S 127.0.0.1:8000 > server.log 2>&1 &
+
+      - name: Run smoke tests
+        run: bash tests/smoke.sh
+
+      - name: Check server log for PHP errors
+        if: always()
+        run: |
+          cat server.log
+          ! grep -iE "PHP (Fatal|Warning|Notice|Deprecated)" server.log

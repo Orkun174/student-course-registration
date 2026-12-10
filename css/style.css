@@ -1,0 +1,47 @@
+/* Custom styles on top of Bootstrap 5 */
+
+body {
+    background-color: #f4f6f9;
+}
+
+.card {
+    border: none;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.stat-card .stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.85;
+}
+
+.stat-card {
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.search-box {
+    max-width: 220px;
+}
+
+.table th {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Row that was just added or updated */
+.highlight-row > td {
+    background-color: #fff3cd !important;
+    transition: background-color 1.5s ease;
+}
+
+.highlight-row.fade-out > td {
+    background-color: transparent !important;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
